@@ -1,0 +1,1296 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Тематичний онлайн-дашборд | Кафедра управління персоналом ІППП НАСВ</title>
+    <!-- Завантаження шрифту Inter для високої читабельності на АРМ та смартфонах -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+                    },
+                    colors: {
+                        navy: {
+                            950: '#091728',
+                            900: '#0F243E',
+                            800: '#1B365D',
+                            700: '#274978',
+                            100: '#E8EEF5',
+                            50: '#F4F7FA'
+                        },
+                        gold: {
+                            600: '#9E8247',
+                            500: '#B89B5E',
+                            400: '#C8A468',
+                            100: '#F7F2E7',
+                            50: '#FCF9F2'
+                        },
+                        steel: {
+                            700: '#334155',
+                            600: '#475569',
+                            200: '#E2E8F0',
+                            100: '#F1F5F9'
+                        }
+                    }
+                }
+            }
+        };
+    </script>
+    <style>
+        /* Плавна прокрутка та стилізація для друку пам'ятки */
+        html { scroll-behavior: smooth; }
+        body { background-color: #F4F7FA; color: #0F243E; }
+        
+        /* Кастомний скролбар для горизонтальних вкладок на мобільних пристроях */
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+        /* Анімація появи карток */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .animate-fade { animation: fadeIn 0.25s ease-out forwards; }
+
+        /* Оптимізація для друку / збереження у PDF */
+        @media print {
+            .no-print { display: none !important; }
+            .module-section { display: block !important; page-break-inside: avoid; margin-bottom: 24px; }
+            body { background: #ffffff !important; color: #000000 !important; font-size: 11pt; }
+            .shadow-sm, .shadow-md, .shadow-lg { box-shadow: none !important; border: 1px solid #cbd5e1 !important; }
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col antialiased selection:bg-gold-400 selection:text-navy-950">
+
+    <!-- ШАПКА ДАШБОРДА: Академічно-оборонний блок ідентифікації -->
+    <header class="bg-navy-900 text-white border-b-4 border-gold-500 shadow-lg">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5">
+            <!-- Верхній рядок статусів (OPSEC та Версійний індикатор) -->
+            <div class="flex flex-wrap items-center justify-between gap-2 pb-4 mb-4 border-b border-navy-700/70 text-xs">
+                <div class="flex flex-wrap items-center gap-2">
+                    <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-900/70 text-emerald-200 border border-emerald-500/40 font-semibold">
+                        <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                        Актуалізовано в потоці: грудень 2026 р.
+                    </span>
+                    <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-navy-800 text-gold-400 border border-gold-500/40 font-medium">
+                        <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"></path></svg>
+                        Режим безпеки: виключно відкриті НПА (без відомостей з обмеженим доступом)
+                    </span>
+                </div>
+                <div class="text-slate-300 font-medium">
+                    Кафедра управління персоналом ІППП НАСВ • Доступ 24/7 (СДН Moodle / Вебхостинг)
+                </div>
+            </div>
+
+            <!-- Назва теми та панель керування траєкторією -->
+            <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-5">
+                <div class="max-w-4xl">
+                    <div class="text-gold-400 text-xs sm:text-sm font-bold uppercase tracking-wider mb-1">
+                        Тематичний інтерактивний онлайн-дашборд до розділу колективної монографії (ISAP, Люблін, 2026)
+                    </div>
+                    <h1 class="text-xl sm:text-2xl lg:text-3xl font-extrabold leading-tight text-white">
+                        Інтеграція практичного досвіду в підготовку фахівців з управління персоналом ЗСУ засобами інтерактивного освітнього середовища
+                    </h1>
+                    <p class="mt-2 text-slate-300 text-sm leading-relaxed">
+                        Уніфікований шестимодульний цифровий навігатор для курсантів ВВНЗ, слухачів КПК військового і цивільного секторів ВО та випускників на посадах у військах і ТЦК та СП.
+                    </p>
+                </div>
+
+                <!-- Перемикач когнітивної траєкторії користувача -->
+                <div class="no-print bg-navy-950/80 p-2.5 rounded-xl border border-navy-700 shrink-0">
+                    <div class="text-[11px] text-gold-400 uppercase font-semibold tracking-wider mb-1.5 px-1">
+                        Режим когнітивної траєкторії:
+                    </div>
+                    <div class="grid grid-cols-2 gap-1.5">
+                        <button id="modeCadetBtn" onclick="setTrajectory('cadet')" class="px-3 py-2 rounded-lg text-xs font-bold transition-all bg-gold-500 text-navy-950 shadow">
+                            🎓 Курсант НАСВ
+                        </button>
+                        <button id="modePractitionerBtn" onclick="setTrajectory('practitioner')" class="px-3 py-2 rounded-lg text-xs font-semibold transition-all bg-navy-800 text-slate-200 hover:bg-navy-700">
+                            ⚡ Практик / Слухач КПК
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Інформаційна підказка обраної траєкторії -->
+            <div id="trajectoryBanner" class="no-print mt-4 bg-navy-800/90 border-l-4 border-gold-400 rounded-r-lg px-4 py-2.5 text-xs sm:text-sm text-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                <div id="trajectoryText">
+                    <strong class="text-gold-400">Траєкторія Курсанта НАСВ:</strong> рекомендовано послідовне опрацювання всіх 6 модулів – від паспорта змін НПА та концептуальної карти теми до розбору колізій з КПК і трирівневої самодіагностики.
+                </div>
+                <button onclick="toggleOverviewMode()" id="overviewBtn" class="shrink-0 px-3 py-1.5 rounded-lg bg-navy-700 hover:bg-navy-600 text-white text-xs font-semibold border border-slate-500/40 transition">
+                    📑 Показати всі модулі разом
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- ПАНЕЛЬ НАВІГАЦІЇ МОДУЛЯМИ ТА МИТТЄВОГО ПОШУКУ -->
+    <div class="no-print sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-steel-200 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2.5">
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
+                <!-- Вкладки 6 модулів -->
+                <nav class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-1 md:pb-0" aria-label="Модулі дашборда">
+                    <button onclick="switchModule(1)" id="tab-1" class="mod-tab shrink-0 px-3 py-2 rounded-lg text-xs sm:text-sm font-bold transition bg-navy-900 text-white shadow-sm">
+                        1. Радар змін НПА
+                    </button>
+                    <button onclick="switchModule(2)" id="tab-2" class="mod-tab shrink-0 px-3 py-2 rounded-lg text-xs sm:text-sm font-semibold transition bg-steel-100 text-navy-900 hover:bg-navy-100">
+                        2. Карта теми
+                    </button>
+                    <button onclick="switchModule(3)" id="tab-3" class="mod-tab shrink-0 px-3 py-2 rounded-lg text-xs sm:text-sm font-semibold transition bg-steel-100 text-navy-900 hover:bg-navy-100">
+                        3. Навігатор НПА
+                    </button>
+                    <button onclick="switchModule(4)" id="tab-4" class="mod-tab shrink-0 px-3 py-2 rounded-lg text-xs sm:text-sm font-semibold transition bg-steel-100 text-navy-900 hover:bg-navy-100">
+                        4. Трекер алгоритмів
+                    </button>
+                    <button onclick="switchModule(5)" id="tab-5" class="mod-tab shrink-0 px-3 py-2 rounded-lg text-xs sm:text-sm font-semibold transition bg-steel-100 text-navy-900 hover:bg-navy-100">
+                        5. Банк колізій
+                    </button>
+                    <button onclick="switchModule(6)" id="tab-6" class="mod-tab shrink-0 px-3 py-2 rounded-lg text-xs sm:text-sm font-semibold transition bg-steel-100 text-navy-900 hover:bg-navy-100">
+                        6. Самодіагностика
+                    </button>
+                </nav>
+
+                <!-- Пошук та друк -->
+                <div class="flex items-center gap-2 shrink-0">
+                    <div class="relative flex-1 md:w-60">
+                        <input type="text" id="globalSearch" oninput="handleGlobalSearch(this.value)" placeholder="Пошук норми, ІКС, графи..." class="w-full pl-8 pr-7 py-1.5 text-xs sm:text-sm rounded-lg border border-steel-200 focus:outline-none focus:border-navy-800 focus:ring-1 focus:ring-navy-800 bg-navy-50 text-navy-900">
+                        <svg class="w-4 h-4 text-steel-600 absolute left-2.5 top-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg>
+                        <button id="clearSearchBtn" onclick="clearGlobalSearch()" class="hidden absolute right-2 top-1.5 text-steel-600 hover:text-navy-900 text-xs font-bold">✕</button>
+                    </div>
+                    <button onclick="window.print()" title="Роздрукувати або зберегти пам'ятку у PDF" class="px-3 py-1.5 rounded-lg bg-gold-100 hover:bg-gold-400/40 text-navy-900 border border-gold-500/40 text-xs font-bold transition flex items-center gap-1.5">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"></path></svg>
+                        <span class="hidden sm:inline">Пам'ятка PDF</span>
+                    </button>
+                </div>
+            </div>
+            <!-- Індикатор активного пошуку -->
+            <div id="searchStatus" class="hidden mt-2 text-xs text-navy-800 bg-gold-100 px-3 py-1.5 rounded-lg font-medium"></div>
+        </div>
+    </div>
+
+    <!-- ОСНОВНИЙ РОБОЧИЙ КОНТЕЙНЕР ДАШБОРДА -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-8">
+
+        <!-- =================================================================== -->
+        <!-- МОДУЛЬ 1. ПАСПОРТ АКТУАЛЬНОСТІ ТА РАДАР ЗМІН НПА («ВЕРСІЙНИЙ РАДАР») -->
+        <!-- =================================================================== -->
+        <section id="module-1" class="module-section animate-fade space-y-6">
+            <div class="bg-white rounded-2xl p-5 sm:p-6 shadow-sm border border-steel-200">
+                <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-4 border-b border-steel-200">
+                    <div>
+                        <span class="inline-block px-2.5 py-0.5 rounded-md bg-navy-100 text-navy-800 text-xs font-bold uppercase tracking-wider mb-1">Модуль 1 • Темпоральна верифікація</span>
+                        <h2 class="text-xl sm:text-2xl font-extrabold text-navy-900">Паспорт актуальності та радар змін НПА</h2>
+                        <p class="text-sm text-steel-600 mt-1">Контроль чинних редакцій оборонного законодавства для запобігання швидкому зносу навчального контенту (формат «Було – Стало – Практичний наслідок»).</p>
+                    </div>
+                    <!-- Ключові метрики паспорта теми -->
+                    <div class="grid grid-cols-3 gap-2 sm:gap-3 shrink-0 text-center">
+                        <div class="bg-navy-50 px-3 py-2 rounded-xl border border-navy-100">
+                            <div class="text-xs text-steel-600">Зріз бази НПА</div>
+                            <div class="text-sm sm:text-base font-extrabold text-navy-900">12.2026</div>
+                        </div>
+                        <div class="bg-gold-50 px-3 py-2 rounded-xl border border-gold-400/40">
+                            <div class="text-xs text-steel-600">Цикл ревізії</div>
+                            <div class="text-sm sm:text-base font-extrabold text-navy-900">&lt; 30 діб</div>
+                        </div>
+                        <div class="bg-emerald-50 px-3 py-2 rounded-xl border border-emerald-200">
+                            <div class="text-xs text-steel-600">Базових актів</div>
+                            <div class="text-sm sm:text-base font-extrabold text-emerald-900">11 НПА</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Фільтри напрямів радара змін -->
+                <div class="no-print flex flex-wrap items-center gap-2 mt-4">
+                    <span class="text-xs font-bold text-steel-600 uppercase mr-1">Фільтр за напрямом:</span>
+                    <button onclick="filterRadar('all')" class="radar-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-navy-900 text-white" data-filter="all">Усі ключові новели (4)</button>
+                    <button onclick="filterRadar('registry')" class="radar-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-steel-100 text-navy-900 hover:bg-navy-100" data-filter="registry">Держреєстр військовослужбовців</button>
+                    <button onclick="filterRadar('portal')" class="radar-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-steel-100 text-navy-900 hover:bg-navy-100" data-filter="portal">Вебпортал («Резерв+» / «Армія+»)</button>
+                    <button onclick="filterRadar('impuls')" class="radar-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-steel-100 text-navy-900 hover:bg-navy-100" data-filter="impuls">Тактичний облік (ІКС «Імпульс»)</button>
+                    <button onclick="filterRadar('vo')" class="radar-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-steel-100 text-navy-900 hover:bg-navy-100" data-filter="vo">ВО та е-бронювання («Дія»)</button>
+                </div>
+
+                <!-- Картки змін Було – Стало – Практичний наслідок -->
+                <div id="radarCardsContainer" class="grid grid-cols-1 lg:grid-cols-2 gap-4 mt-5">
+                    <!-- Картка 1 -->
+                    <article class="searchable-card radar-card rounded-xl border border-steel-200 bg-navy-50/40 p-4 flex flex-col justify-between" data-category="registry">
+                        <div>
+                            <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                                <span class="px-2.5 py-0.5 rounded bg-amber-100 text-amber-900 text-xs font-bold border border-amber-300">Статус 12.2026: нормативно конституйовано, триває розробка</span>
+                                <span class="text-xs font-bold text-navy-800">Закон № 4497-IX • ПКМУ № 280</span>
+                            </div>
+                            <h3 class="text-base font-extrabold text-navy-900 mb-3">Державний реєстр військовослужбовців ЗСУ та ДССТ</h3>
+                            <div class="space-y-2.5 text-xs sm:text-sm">
+                                <div class="p-2.5 rounded-lg bg-rose-50 border-l-4 border-rose-500">
+                                    <span class="font-bold text-rose-900">БУЛО:</span> Відсутність єдиного автоматизованого державного реєстру діючих військовослужбовців; фрагментований відомчий облік без наскрізного цифрового ідентифікатора особи.
+                                </div>
+                                <div class="p-2.5 rounded-lg bg-emerald-50 border-l-4 border-emerald-600">
+                                    <span class="font-bold text-emerald-900">СТАЛО:</span> Законом України від 17.06.2025 № 4497-IX (чинний з 09.07.2025, ст. 25-1 Закону № 2232-XII) та Постановою КМУ від 25.02.2026 № 280 затверджено правову рамку та Порядок ведення Державного реєстру військовослужбовців із присвоєнням унікального електронного ідентифікатора.
+                                </div>
+                                <div class="p-2.5 rounded-lg bg-gold-50 border-l-4 border-gold-500">
+                                    <span class="font-bold text-navy-900">ПРАКТИЧНИЙ НАСЛІДОК В ОСВІТІ:</span> Оскільки реєстр перебуває на стадії програмно-технічного розроблення, окремий тренінг на АРМ по ньому не проводиться – курсанти та слухачі вивчають його нормативно-прогностичну архітектуру та майбутні шлюзи обміну з ІКС «Оберіг» і ІКС «Імпульс».
+                                </div>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Картка 2 -->
+                    <article class="searchable-card radar-card rounded-xl border border-steel-200 bg-navy-50/40 p-4 flex flex-col justify-between" data-category="portal">
+                        <div>
+                            <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                                <span class="px-2.5 py-0.5 rounded bg-emerald-100 text-emerald-900 text-xs font-bold border border-emerald-300">Статус: чинні клієнтські інтерфейси</span>
+                                <span class="text-xs font-bold text-navy-800">ПКМУ № 879 (ред. № 1010, № 345, № 973)</span>
+                            </div>
+                            <h3 class="text-base font-extrabold text-navy-900 mb-3">Державний вебпортал електронних публічних послуг у сфері нацбезпеки і оборони</h3>
+                            <div class="space-y-2.5 text-xs sm:text-sm">
+                                <div class="p-2.5 rounded-lg bg-rose-50 border-l-4 border-rose-500">
+                                    <span class="font-bold text-rose-900">БУЛО:</span> Поширене у практиці хибне сприйняття мобільних застосунків «Резерв+» та «Армія+» як автономних державних реєстрів із власними первинними базами даних.
+                                </div>
+                                <div class="p-2.5 rounded-lg bg-emerald-50 border-l-4 border-emerald-600">
+                                    <span class="font-bold text-emerald-900">СТАЛО:</span> Згідно зі ст. 14-1, 14-2 Закону № 1951-VIII та Постановою КМУ від 30.07.2024 № 879 (оновленою ПКМУ від 20.08.2025 № 1010, від 18.03.2026 № 345 та від 29.07.2026 № 973) «Резерв+» і «Армія+» консолідовано як користувацькі електронні кабінети єдиного Державного вебпорталу.
+                                </div>
+                                <div class="p-2.5 rounded-lg bg-gold-50 border-l-4 border-gold-500">
+                                    <span class="font-bold text-navy-900">ПРАКТИЧНИЙ НАСЛІДОК В ОСВІТІ:</span> Окреме навчання натисканням у додатках не проводиться – роз'яснюється їхня роль вітрини даних з ІКС «Оберіг» (е-ВОД, направлення на ВЛК) та подання рапортів в інтеграції із СЕДО, а також усунення колізій записів у базовому реєстрі.
+                                </div>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Картка 3 -->
+                    <article class="searchable-card radar-card rounded-xl border border-steel-200 bg-navy-50/40 p-4 flex flex-col justify-between" data-category="impuls">
+                        <div>
+                            <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                                <span class="px-2.5 py-0.5 rounded bg-navy-100 text-navy-900 text-xs font-bold border border-navy-300">Статус: розгортання у військах (захищений контур)</span>
+                                <span class="text-xs font-bold text-navy-800">Акти МОУ та ГШ ЗСУ</span>
+                            </div>
+                            <h3 class="text-base font-extrabold text-navy-900 mb-3">Тактичний кадровий і стройовий облік у військових частинах – ІКС «Імпульс»</h3>
+                            <div class="space-y-2.5 text-xs sm:text-sm">
+                                <div class="p-2.5 rounded-lg bg-rose-50 border-l-4 border-rose-500">
+                                    <span class="font-bold text-rose-900">БУЛО:</span> Ведення паперових книг обліку особового складу та розрізнених локальних таблиць, що ускладнювало оперативний контроль руху персоналу та підготовку наказів по стройовій частині.
+                                </div>
+                                <div class="p-2.5 rounded-lg bg-emerald-50 border-l-4 border-emerald-600">
+                                    <span class="font-bold text-emerald-900">СТАЛО:</span> Впровадження тактичної ІКС «Імпульс» (розробка Центру масштабування технологічних рішень ЗСУ) у захищеному контурі для автоматизації наказів по стройовій частині, стройових записок, обліку відпусток, відряджень, лікування та вибуттів.
+                                </div>
+                                <div class="p-2.5 rounded-lg bg-gold-50 border-l-4 border-gold-500">
+                                    <span class="font-bold text-navy-900">ПРАКТИЧНИЙ НАСЛІДОК В ОСВІТІ:</span> Предмет прямого практичного навчання офіцерів служб персоналу, організаційно-штатної і мобілізаційної роботи та курсантів на лабораторних АРМ другого (очного) контуру кафедри.
+                                </div>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Картка 4 -->
+                    <article class="searchable-card radar-card rounded-xl border border-steel-200 bg-navy-50/40 p-4 flex flex-col justify-between" data-category="vo">
+                        <div>
+                            <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                                <span class="px-2.5 py-0.5 rounded bg-emerald-100 text-emerald-900 text-xs font-bold border border-emerald-300">Статус: постійна потокова верифікація</span>
+                                <span class="text-xs font-bold text-navy-800">ПКМУ № 1487 • № 76 • № 559</span>
+                            </div>
+                            <h3 class="text-base font-extrabold text-navy-900 mb-3">Персональний ВО, рівність форм ВОД та е-бронювання через портал «Дія»</h3>
+                            <div class="space-y-2.5 text-xs sm:text-sm">
+                                <div class="p-2.5 rounded-lg bg-rose-50 border-l-4 border-rose-500">
+                                    <span class="font-bold text-rose-900">БУЛО:</span> Тривале паперове погодження списків бронювання та неузгодженість відомостей між списками персонального ВО підприємств і обліковими даними ТЦК та СП.
+                                </div>
+                                <div class="p-2.5 rounded-lg bg-emerald-50 border-l-4 border-emerald-600">
+                                    <span class="font-bold text-emerald-900">СТАЛО:</span> Автоматизоване електронне бронювання за Порядком № 76 через шлюз державного порталу «Дія» (ст. 14-3 Закону № 1951-VIII) на основі записів ІКС «Оберіг» та однакова юридична сила паперового ВОД і е-ВОД з QR-кодом (ПКМУ № 559).
+                                </div>
+                                <div class="p-2.5 rounded-lg bg-gold-50 border-l-4 border-gold-500">
+                                    <span class="font-bold text-navy-900">ПРАКТИЧНИЙ НАСЛІДОК В ОСВІТІ:</span> На КПК у СДН Moodle та очних семінарах відпрацьовується діагностика повноти запису в ІКС «Оберіг» і правила заповнення додатку 5 до Порядку № 1487 (зокрема графи 14 при розбіжностях відображення мобілізаційного розпорядження).
+                                </div>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- =================================================================== -->
+        <!-- МОДУЛЬ 2. КОНЦЕПТУАЛЬНО-ВІЗУАЛЬНЕ ЯДРО («КАРТА ТЕМИ НА ОДНОМУ ЕКРАНІ») -->
+        <!-- =================================================================== -->
+        <section id="module-2" class="module-section hidden animate-fade space-y-6">
+            <div class="bg-white rounded-2xl p-5 sm:p-6 shadow-sm border border-steel-200">
+                <span class="inline-block px-2.5 py-0.5 rounded-md bg-navy-100 text-navy-800 text-xs font-bold uppercase tracking-wider mb-1">Модуль 2 • Когнітивна декомпозиція</span>
+                <h2 class="text-xl sm:text-2xl font-extrabold text-navy-900">Концептуально-візуальне ядро («Карта теми на одному екрані»)</h2>
+                <p class="text-sm text-steel-600 mt-1">Натисніть на будь-який структурний блок двоконтурної моделі або рівень цифрової екосистеми, щоб розкрити його дидактичний і правовий зміст без інформаційного перевантаження.</p>
+
+                <!-- Інтерактивна схема двоконтурного середовища кафедри -->
+                <div class="mt-6 bg-navy-950 text-white rounded-2xl p-4 sm:p-6 border border-navy-800">
+                    <div class="text-center mb-4">
+                        <span class="text-xs font-bold uppercase tracking-widest text-gold-400">Інтерактивна архітектура (клікніть на елемент схеми)</span>
+                        <h3 class="text-lg font-extrabold">Двоконтурне інтерактивне освітнє середовище кафедри управління персоналом ІППП НАСВ</h3>
+                    </div>
+
+                    <div class="grid grid-cols-1 lg:grid-cols-3 gap-4 items-stretch">
+                        <!-- Контур 1 -->
+                        <button onclick="selectArchitectureNode('contour1')" id="node-contour1" class="arch-node text-left p-4 rounded-xl bg-navy-900 hover:bg-navy-800 border-2 border-gold-500 transition flex flex-col justify-between">
+                            <div>
+                                <div class="flex items-center justify-between text-xs font-bold text-gold-400 uppercase mb-1">
+                                    <span>Контур 1 • Зовнішній</span>
+                                    <span>СДН Moodle</span>
+                                </div>
+                                <div class="text-base font-extrabold text-white mb-2">Дистанційно-асинхронний контур КПК</div>
+                                <p class="text-xs text-slate-300 leading-relaxed">Цивільні фахівці ВО підприємств і держорганів + посадові особи ТЦК та СП. Асинхронне навчання + групові онлайн-консультації.</p>
+                            </div>
+                            <div class="mt-3 text-[11px] font-semibold text-gold-400">Натисніть для деталізації →</div>
+                        </button>
+
+                        <!-- Центральний хаб -->
+                        <button onclick="selectArchitectureNode('hub')" id="node-hub" class="arch-node text-left p-4 rounded-xl bg-gold-500/15 hover:bg-gold-500/25 border-2 border-navy-700 transition flex flex-col justify-between">
+                            <div>
+                                <div class="flex items-center justify-between text-xs font-bold text-gold-400 uppercase mb-1">
+                                    <span>Ядро системи</span>
+                                    <span>Андрагогіка</span>
+                                </div>
+                                <div class="text-base font-extrabold text-white mb-2">Міжсекторальний аналітико-освітній хаб кафедри</div>
+                                <p class="text-xs text-slate-200 leading-relaxed">Принцип «Вчимося у навчаємих», тематичні онлайн-дашборди (24/7) та 3-рівневі навчальні ШІ-тести.</p>
+                            </div>
+                            <div class="mt-3 text-[11px] font-semibold text-gold-400">Натисніть для деталізації →</div>
+                        </button>
+
+                        <!-- Контур 2 -->
+                        <button onclick="selectArchitectureNode('contour2')" id="node-contour2" class="arch-node text-left p-4 rounded-xl bg-navy-900 hover:bg-navy-800 border-2 border-navy-700 transition flex flex-col justify-between">
+                            <div>
+                                <div class="flex items-center justify-between text-xs font-bold text-gold-400 uppercase mb-1">
+                                    <span>Контур 2 • Внутрішній</span>
+                                    <span>Лабораторні АРМ</span>
+                                </div>
+                                <div class="text-base font-extrabold text-white mb-2">Очно-лабораторний контур підготовки</div>
+                                <p class="text-xs text-slate-300 leading-relaxed">Оператори ІКС «Оберіг», фахівці ІКС «Імпульс», кадрові, штатні й мобілізаційні органи військових частин, очні семінари.</p>
+                            </div>
+                            <div class="mt-3 text-[11px] font-semibold text-gold-400">Натисніть для деталізації →</div>
+                        </button>
+                    </div>
+
+                    <!-- Результуючий блок підготовки курсантів -->
+                    <div class="mt-4">
+                        <button onclick="selectArchitectureNode('cadets')" id="node-cadets" class="arch-node w-full text-left p-4 rounded-xl bg-gradient-to-r from-navy-800 via-navy-900 to-navy-800 hover:from-navy-700 hover:to-navy-700 border-2 border-navy-700 transition">
+                            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                                <div>
+                                    <div class="text-xs font-bold text-gold-400 uppercase">Стратегічний бенефіціар трансферу досвіду</div>
+                                    <div class="text-base sm:text-lg font-extrabold text-white">Фундаментальна підготовка курсантів НАСВ – майбутніх офіцерів з управління персоналом ЗСУ</div>
+                                </div>
+                                <span class="text-xs font-bold px-3 py-1.5 rounded-lg bg-gold-500 text-navy-950 shrink-0">4 випереджальні компетентності →</span>
+                            </div>
+                        </button>
+                    </div>
+
+                    <!-- Панель розкриття обраного вузла архітектури -->
+                    <div id="archDetailBox" class="mt-4 p-4 rounded-xl bg-white text-navy-900 border-l-4 border-gold-500 text-xs sm:text-sm leading-relaxed">
+                        <!-- Заповнюється динамічно через JS -->
+                    </div>
+                </div>
+
+                <!-- Інтерактивна стратифікація 6 рівнів цифрової екосистеми -->
+                <div class="mt-8">
+                    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 mb-4">
+                        <div>
+                            <h3 class="text-lg font-extrabold text-navy-900">Дидактична стратифікація 6 рівнів цифрової екосистеми обліку персоналу Сил оборони</h3>
+                            <p class="text-xs sm:text-sm text-steel-600">Чітке розмежування базових облікових ІКС (прямий практикум на АРМ), проєктованих реєстрів та клієнтських додатків / вебпорталів.</p>
+                        </div>
+                        <div class="flex flex-wrap gap-1.5 text-[11px] font-bold">
+                            <span class="px-2 py-1 rounded bg-emerald-100 text-emerald-900">● Пряме навчання на АРМ</span>
+                            <span class="px-2 py-1 rounded bg-amber-100 text-amber-900">● Нормативно-прогностично</span>
+                            <span class="px-2 py-1 rounded bg-slate-200 text-slate-800">● Роз'яснення ролі в обліку</span>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3.5">
+                        <!-- Рівень 1 -->
+                        <div class="searchable-card p-4 rounded-xl border border-steel-200 bg-steel-100/50 hover:border-navy-700 transition">
+                            <div class="flex items-center justify-between text-xs font-bold mb-1.5">
+                                <span class="text-navy-800">Рівень 1 • Історико-аналітичний</span>
+                                <span class="px-2 py-0.5 rounded bg-slate-200 text-slate-800">Концептуально</span>
+                            </div>
+                            <h4 class="font-extrabold text-navy-900 text-base">ІАС «Ресурс» (МОУ № 498)</h4>
+                            <p class="text-xs text-steel-700 mt-1.5 leading-relaxed">Система підтримки оборонного планування (2003–2006 рр.): перший єдиний масив за формулярами військових частин (особовий склад, ОВТ, фонди) при переході від моделі DRMM до планування на основі спроможностей.</p>
+                        </div>
+
+                        <!-- Рівень 2 -->
+                        <div class="searchable-card p-4 rounded-xl border-2 border-emerald-600/60 bg-emerald-50/40 hover:border-emerald-700 transition">
+                            <div class="flex items-center justify-between text-xs font-bold mb-1.5">
+                                <span class="text-emerald-900">Рівень 2 • Державний реєстр</span>
+                                <span class="px-2 py-0.5 rounded bg-emerald-200 text-emerald-950">Практикум на АРМ</span>
+                            </div>
+                            <h4 class="font-extrabold text-navy-900 text-base">ІКС «Оберіг» (ЄДРПВР)</h4>
+                            <p class="text-xs text-steel-700 mt-1.5 leading-relaxed">Базовий державний реєстр призовників, військовозобов'язаних та резервістів (Закон № 1951-VIII, ПКМУ № 523). Пряме навчання операторів ТЦК та СП і курсантів: унікальний номер запису, міжвідомчі шлюзи, захист даних.</p>
+                        </div>
+
+                        <!-- Рівень 3 -->
+                        <div class="searchable-card p-4 rounded-xl border-2 border-emerald-600/60 bg-emerald-50/40 hover:border-emerald-700 transition">
+                            <div class="flex items-center justify-between text-xs font-bold mb-1.5">
+                                <span class="text-emerald-900">Рівень 3 • Тактична ІКС у військах</span>
+                                <span class="px-2 py-0.5 rounded bg-emerald-200 text-emerald-950">Практикум на АРМ</span>
+                            </div>
+                            <h4 class="font-extrabold text-navy-900 text-base">ІКС «Імпульс»</h4>
+                            <p class="text-xs text-steel-700 mt-1.5 leading-relaxed">Захищена система кадрового й стройового обліку у військових частинах. Пряме практичне навчання фахівців служб персоналу, штатних і мобілізаційних органів та курсантів формуванню наказів і обліку руху персоналу.</p>
+                        </div>
+
+                        <!-- Рівень 4 -->
+                        <div class="searchable-card p-4 rounded-xl border border-amber-400 bg-amber-50/50 hover:border-amber-600 transition">
+                            <div class="flex items-center justify-between text-xs font-bold mb-1.5">
+                                <span class="text-amber-900">Рівень 4 • Реєстр у розробці</span>
+                                <span class="px-2 py-0.5 rounded bg-amber-200 text-amber-950">Прогностично</span>
+                            </div>
+                            <h4 class="font-extrabold text-navy-900 text-base">Державний реєстр військовослужбовців</h4>
+                            <p class="text-xs text-steel-700 mt-1.5 leading-relaxed">Унормовано Законом № 4497-IX (ст. 25-1 Закону № 2232-XII) та ПКМУ № 280 для ЗСУ і ДССТ. Існує на рівні НПА, триває технічна розробка – вивчається правова модель та майбутня взаємодія з іншими ІКС.</p>
+                        </div>
+
+                        <!-- Рівень 5 -->
+                        <div class="searchable-card p-4 rounded-xl border border-steel-200 bg-white hover:border-navy-700 transition">
+                            <div class="flex items-center justify-between text-xs font-bold mb-1.5">
+                                <span class="text-navy-800">Рівень 5 • Електронні кабінети</span>
+                                <span class="px-2 py-0.5 rounded bg-slate-200 text-slate-800">Без окремого навчання</span>
+                            </div>
+                            <h4 class="font-extrabold text-navy-900 text-base">Додатки «Резерв+» та «Армія+»</h4>
+                            <p class="text-xs text-steel-700 mt-1.5 leading-relaxed">Не є окремими реєстрами – клієнтські цифрові інтерфейси Державного вебпорталу (ПКМУ № 879). Роз'яснюється юридична сила е-ВОД (ПКМУ № 559), інтеграція рапортів із СЕДО та причини розбіжностей даних.</p>
+                        </div>
+
+                        <!-- Рівень 6 -->
+                        <div class="searchable-card p-4 rounded-xl border border-steel-200 bg-white hover:border-navy-700 transition">
+                            <div class="flex items-center justify-between text-xs font-bold mb-1.5">
+                                <span class="text-navy-800">Рівень 6 • Зовнішній держпортал</span>
+                                <span class="px-2 py-0.5 rounded bg-slate-200 text-slate-800">Без окремого навчання</span>
+                            </div>
+                            <h4 class="font-extrabold text-navy-900 text-base">Державний портал «Дія»</h4>
+                            <p class="text-xs text-steel-700 mt-1.5 leading-relaxed">Інфраструктурний шлюз взаємодії роботодавців з ІКС «Оберіг» (ст. 14-3 Закону № 1951-VIII) для е-бронювання за Порядком № 76 та е-звіряння. Пояснюється логіка автоматичних транзакцій і відмов.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =================================================================== -->
+        <!-- МОДУЛЬ 3. НОРМАТИВНО-ДОКУМЕНТАЛЬНИЙ НАВІГАТОР                        -->
+        <!-- =================================================================== -->
+        <section id="module-3" class="module-section hidden animate-fade space-y-6">
+            <div class="bg-white rounded-2xl p-5 sm:p-6 shadow-sm border border-steel-200">
+                <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-4 border-b border-steel-200">
+                    <div>
+                        <span class="inline-block px-2.5 py-0.5 rounded-md bg-navy-100 text-navy-800 text-xs font-bold uppercase tracking-wider mb-1">Модуль 3 • Першоджерела права</span>
+                        <h2 class="text-xl sm:text-2xl font-extrabold text-navy-900">Нормативно-документальний навігатор</h2>
+                        <p class="text-sm text-steel-600 mt-1">Точна прив'язка навчальних питань до статей законів України, пунктів, додатків і граф урядових порядків із прямим переходом до офіційної бази законодавства.</p>
+                    </div>
+                    <!-- Фільтр за юридичною силою -->
+                    <div class="no-print flex flex-wrap gap-1.5 shrink-0">
+                        <button onclick="filterNpa('all')" class="npa-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-navy-900 text-white" data-npa="all">Усі акти (11)</button>
+                        <button onclick="filterNpa('law')" class="npa-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-steel-100 text-navy-900 hover:bg-navy-100" data-npa="law">Закони України (4)</button>
+                        <button onclick="filterNpa('kmu')" class="npa-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-steel-100 text-navy-900 hover:bg-navy-100" data-npa="kmu">Постанови КМУ (6)</button>
+                        <button onclick="filterNpa('mou')" class="npa-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-steel-100 text-navy-900 hover:bg-navy-100" data-npa="mou">Акти МОУ (1)</button>
+                    </div>
+                </div>
+
+                <!-- Таблиця-реєстр НПА -->
+                <div class="mt-5 overflow-x-auto">
+                    <table class="w-full text-left border-collapse text-xs sm:text-sm">
+                        <thead>
+                            <tr class="bg-navy-900 text-white">
+                                <th class="p-3 rounded-tl-xl font-bold">Акт та реквізити</th>
+                                <th class="p-3 font-bold">Предмет регулювання в освітньому процесі</th>
+                                <th class="p-3 font-bold">Ключові статті / додатки / графи</th>
+                                <th class="p-3 rounded-tr-xl font-bold text-center">Першоджерело</th>
+                            </tr>
+                        </thead>
+                        <tbody id="npaTableBody" class="divide-y divide-steel-200">
+                            <!-- Рядки рендеряться через JS для швидкої фільтрації та пошуку -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- =================================================================== -->
+        <!-- МОДУЛЬ 4. ІНТЕРАКТИВНИЙ ТРЕКЕР АЛГОРИТМІВ ДІЙ                        -->
+        <!-- =================================================================== -->
+        <section id="module-4" class="module-section hidden animate-fade space-y-6">
+            <div class="bg-white rounded-2xl p-5 sm:p-6 shadow-sm border border-steel-200">
+                <span class="inline-block px-2.5 py-0.5 rounded-md bg-navy-100 text-navy-800 text-xs font-bold uppercase tracking-wider mb-1">Модуль 4 • Операціоналізація норм</span>
+                <h2 class="text-xl sm:text-2xl font-extrabold text-navy-900">Інтерактивний трекер алгоритмів дій та дерево рішень</h2>
+                <p class="text-sm text-steel-600 mt-1">Відмічайте виконані кроки у покрокових чеклістах або скористайтеся інтерактивним деревом прийняття рішень при виявленні розбіжностей у ВОД.</p>
+
+                <!-- Два інтерактивні трекери з чеклістами та прогрес-барами -->
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mt-6">
+                    <!-- Трекер А -->
+                    <div class="rounded-xl border border-steel-200 p-4 sm:p-5 bg-navy-50/30 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between gap-2 mb-2">
+                                <span class="text-xs font-bold uppercase text-navy-800 bg-navy-100 px-2.5 py-0.5 rounded">Трекер А • Конвеєр кафедри</span>
+                                <button onclick="resetChecklist('A')" class="no-print text-xs text-steel-600 hover:text-navy-900 underline">Скинути відмітки</button>
+                            </div>
+                            <h3 class="text-base sm:text-lg font-extrabold text-navy-900">4 фази потокової конверсії практичного досвіду з КПК у підготовку курсантів</h3>
+                            <!-- Прогрес-бар А -->
+                            <div class="mt-3 mb-4">
+                                <div class="flex justify-between text-xs font-bold mb-1">
+                                    <span>Прогрес виконання циклу:</span>
+                                    <span id="progressTextA">0 / 4 фаз (0%)</span>
+                                </div>
+                                <div class="w-full h-2.5 bg-steel-200 rounded-full overflow-hidden">
+                                    <div id="progressBarA" class="h-full bg-navy-800 transition-all duration-300" style="width: 0%"></div>
+                                </div>
+                            </div>
+
+                            <div class="space-y-2.5 text-xs sm:text-sm" id="checklistA">
+                                <label class="searchable-card flex items-start gap-3 p-3 rounded-lg bg-white border border-steel-200 cursor-pointer hover:border-navy-700 transition">
+                                    <input type="checkbox" onchange="updateChecklist('A')" class="mt-0.5 w-4 h-4 accent-navy-900 rounded shrink-0">
+                                    <span><strong>Фаза І. Первинна детекція в асинхронному контурі:</strong> проведення групової онлайн-консультації зі слухачами КПК у СДН Moodle, відсікання типових довідкових питань та формування реєстру критичних правозастосовних колізій.</span>
+                                </label>
+                                <label class="searchable-card flex items-start gap-3 p-3 rounded-lg bg-white border border-steel-200 cursor-pointer hover:border-navy-700 transition">
+                                    <input type="checkbox" onchange="updateChecklist('A')" class="mt-0.5 w-4 h-4 accent-navy-900 rounded shrink-0">
+                                    <span><strong>Фаза ІІ. Крос-експертна апробація в очному контурі:</strong> винесення критичних колізій на очні фахові семінари з операторами ІКС «Оберіг», посадовими особами ТЦК та СП і офіцерами служб персоналу військових частин.</span>
+                                </label>
+                                <label class="searchable-card flex items-start gap-3 p-3 rounded-lg bg-white border border-steel-200 cursor-pointer hover:border-navy-700 transition">
+                                    <input type="checkbox" onchange="updateChecklist('A')" class="mt-0.5 w-4 h-4 accent-navy-900 rounded shrink-0">
+                                    <span><strong>Фаза ІІІ. Науково-правова верифікація НПП кафедри:</strong> формально-юридичний аудит способів дій за ієрархією чинних НПА України, маркування хибних локальних практик як типових помилок і формулювання еталонного алгоритму.</span>
+                                </label>
+                                <label class="searchable-card flex items-start gap-3 p-3 rounded-lg bg-white border border-steel-200 cursor-pointer hover:border-navy-700 transition">
+                                    <input type="checkbox" onchange="updateChecklist('A')" class="mt-0.5 w-4 h-4 accent-navy-900 rounded shrink-0">
+                                    <span><strong>Фаза IV. Багатоканальна імплементація «в потоці»:</strong> синхронне оновлення лекцій, тематичних онлайн-дашбордів, лабораторних кейсів на АРМ та генерація оновлених 3-рівневих ШІ-тестів у СДН Moodle для курсантів.</span>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Трекер Б -->
+                    <div class="rounded-xl border border-steel-200 p-4 sm:p-5 bg-gold-50/40 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between gap-2 mb-2">
+                                <span class="text-xs font-bold uppercase text-navy-900 bg-gold-400/40 px-2.5 py-0.5 rounded">Трекер Б • Алгоритм фахівця ВО / офіцера</span>
+                                <button onclick="resetChecklist('B')" class="no-print text-xs text-steel-600 hover:text-navy-900 underline">Скинути відмітки</button>
+                            </div>
+                            <h3 class="text-base sm:text-lg font-extrabold text-navy-900">Усунення розбіжностей між паперовим ВОД, е-ВОД у «Резерв+» та списками ВО при е-бронюванні</h3>
+                            <!-- Прогрес-бар Б -->
+                            <div class="mt-3 mb-4">
+                                <div class="flex justify-between text-xs font-bold mb-1">
+                                    <span>Прогрес перевірки облікового запису:</span>
+                                    <span id="progressTextB">0 / 4 кроків (0%)</span>
+                                </div>
+                                <div class="w-full h-2.5 bg-steel-200 rounded-full overflow-hidden">
+                                    <div id="progressBarB" class="h-full bg-gold-600 transition-all duration-300" style="width: 0%"></div>
+                                </div>
+                            </div>
+
+                            <div class="space-y-2.5 text-xs sm:text-sm" id="checklistB">
+                                <label class="searchable-card flex items-start gap-3 p-3 rounded-lg bg-white border border-steel-200 cursor-pointer hover:border-gold-600 transition">
+                                    <input type="checkbox" onchange="updateChecklist('B')" class="mt-0.5 w-4 h-4 accent-navy-900 rounded shrink-0">
+                                    <span><strong>Крок 1. Зіставлення реквізитів паперового ВОД та е-ВОД:</strong> перевірити QR-код е-ВОД (ПКМУ № 559) і наявність відміток про мобілізаційне розпорядження у паперовому військовому квитку (стор. 20, 26), ВОД на бланку (розд. 1, 11, 12) чи тимчасовому посвідченні (розд. 12).</span>
+                                </label>
+                                <label class="searchable-card flex items-start gap-3 p-3 rounded-lg bg-white border border-steel-200 cursor-pointer hover:border-gold-600 transition">
+                                    <input type="checkbox" onchange="updateChecklist('B')" class="mt-0.5 w-4 h-4 accent-navy-900 rounded shrink-0">
+                                    <span><strong>Крок 2. Коректне заповнення списків персонального ВО (додаток 5 до Порядку № 1487):</strong> врахувати, що е-ВОД у «Резерв+» поля про мобілізаційне розпорядження не містить – відобразити наявні документальні дані у графі 14 списків.</span>
+                                </label>
+                                <label class="searchable-card flex items-start gap-3 p-3 rounded-lg bg-white border border-steel-200 cursor-pointer hover:border-gold-600 transition">
+                                    <input type="checkbox" onchange="updateChecklist('B')" class="mt-0.5 w-4 h-4 accent-navy-900 rounded shrink-0">
+                                    <span><strong>Крок 3. Діагностика запису в ІКС «Оберіг» перед транзакцією на порталі «Дія»:</strong> перевірити повноту запису про працевлаштування та перебування на ВО; у разі технічної відмови е-бронювання за Порядком № 76 ініціювати уточнення реєстрових даних у ТЦК та СП.</span>
+                                </label>
+                                <label class="searchable-card flex items-start gap-3 p-3 rounded-lg bg-white border border-steel-200 cursor-pointer hover:border-gold-600 transition">
+                                    <input type="checkbox" onchange="updateChecklist('B')" class="mt-0.5 w-4 h-4 accent-navy-900 rounded shrink-0">
+                                    <span><strong>Крок 4. Дотримання строків оперативного інформування ТЦК та СП:</strong> у разі зміни облікових даних подати повідомлення за додатком 4 до Порядку № 1487 у нормативно встановлений строк і зафіксувати звіряння.</span>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Інтерактивне дерево прийняття рішень -->
+                <div class="mt-6 rounded-xl bg-navy-900 text-white p-5 border border-navy-700">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3">
+                        <div>
+                            <span class="text-xs font-bold uppercase text-gold-400">Інтерактивне дерево прийняття рішень</span>
+                            <h3 class="text-base sm:text-lg font-extrabold">Оберіть виявлену службову умову для отримання верифікованого алгоритму дій:</h3>
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 no-print">
+                        <button onclick="showDecision(1)" id="dec-btn-1" class="dec-btn p-3 rounded-lg text-xs font-bold text-left bg-gold-500 text-navy-950 transition">
+                            Умова А: Е-бронювання на порталі «Дія» відхилено системою
+                        </button>
+                        <button onclick="showDecision(2)" id="dec-btn-2" class="dec-btn p-3 rounded-lg text-xs font-semibold text-left bg-navy-800 text-slate-200 hover:bg-navy-700 transition">
+                            Умова Б: У паперовому квитку старий штамп моб. розпорядження, а в «Резерв+» пусто
+                        </button>
+                        <button onclick="showDecision(3)" id="dec-btn-3" class="dec-btn p-3 rounded-lg text-xs font-semibold text-left bg-navy-800 text-slate-200 hover:bg-navy-700 transition">
+                            Умова В: Розходження даних руху військовослужбовця при переході на ІКС «Імпульс»
+                        </button>
+                    </div>
+                    <div id="decisionOutput" class="mt-3.5 p-4 rounded-xl bg-navy-950 border-l-4 border-gold-400 text-xs sm:text-sm text-slate-100 leading-relaxed">
+                        <!-- Виводиться через JS -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =================================================================== -->
+        <!-- МОДУЛЬ 5. ДИНАМІЧНИЙ БАНК ПРАКТИЧНИХ КОЛІЗІЙ («ЖИВІ КЕЙСИ З ПОЛІВ»)  -->
+        <!-- =================================================================== -->
+        <section id="module-5" class="module-section hidden animate-fade space-y-6">
+            <div class="bg-white rounded-2xl p-5 sm:p-6 shadow-sm border border-steel-200">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-steel-200">
+                    <div>
+                        <span class="inline-block px-2.5 py-0.5 rounded-md bg-navy-100 text-navy-800 text-xs font-bold uppercase tracking-wider mb-1">Модуль 5 • Принцип «Вчимося у навчаємих»</span>
+                        <h2 class="text-xl sm:text-2xl font-extrabold text-navy-900">Динамічний банк практичних колізій («Живі кейси з полів»)</h2>
+                        <p class="text-sm text-steel-600 mt-1">Верифіковані міжсекторальні кейси, зібрані на групових онлайн-консультаціях КПК у СДН Moodle та опрацьовані на очних семінарах із фахівцями ТЦК та СП і військових частин.</p>
+                    </div>
+                    <button onclick="expandAllCases()" class="no-print shrink-0 px-3 py-1.5 rounded-lg bg-steel-100 hover:bg-navy-100 text-navy-900 text-xs font-bold transition">
+                        Розгорнути / згорнути всі кейси
+                    </button>
+                </div>
+
+                <div id="casesAccordion" class="space-y-3.5 mt-5">
+                    <!-- Кейс 1 -->
+                    <div class="searchable-card rounded-xl border border-steel-200 overflow-hidden">
+                        <button onclick="toggleCase(1)" class="w-full p-4 bg-navy-50/60 hover:bg-navy-100/60 text-left flex items-center justify-between gap-4 transition">
+                            <div>
+                                <span class="inline-block px-2 py-0.5 rounded bg-navy-900 text-gold-400 text-[11px] font-bold mb-1">Кейс № 1 • Стик: Підприємство – ТЦК та СП – Військова частина</span>
+                                <h3 class="text-sm sm:text-base font-extrabold text-navy-900">Штамп старого мобілізаційного розпорядження у паперовому ВОД за відсутності відповідного поля в е-ВОД «Резерв+»</h3>
+                            </div>
+                            <span id="case-icon-1" class="text-navy-900 font-extrabold text-lg shrink-0">−</span>
+                        </button>
+                        <div id="case-body-1" class="case-body p-4 bg-white border-t border-steel-200 grid grid-cols-1 md:grid-cols-3 gap-3.5 text-xs sm:text-sm">
+                            <div class="p-3 rounded-lg bg-steel-100/70">
+                                <div class="font-extrabold text-navy-900 mb-1">1. Джерело та ситуація з практики</div>
+                                <p class="text-steel-700 leading-relaxed">Виявлено на онлайн-консультації цивільних фахівців ВО: у працівника в паперовому військовому квитку (стор. 20, 26) зберігся невилучений штамп мобілізаційного розпорядження минулих років, тоді як сформований е-ВОД у «Резерв+» жодних відомостей про мобілізаційне розпорядження не відображає.</p>
+                            </div>
+                            <div class="p-3 rounded-lg bg-rose-50 border border-rose-200">
+                                <div class="font-extrabold text-rose-900 mb-1">2. Типова помилка виконавця</div>
+                                <p class="text-rose-950 leading-relaxed">Механічне ігнорування запису паперового ВОД на підставі «відсутності рядка в Резерв+» або, навпаки, відмова у прийнятті документів без перевірки актуальності зарахування до військового оперативного резерву.</p>
+                            </div>
+                            <div class="p-3 rounded-lg bg-emerald-50 border border-emerald-200">
+                                <div class="font-extrabold text-emerald-900 mb-1">3. Верифіковане правове рішення кафедри</div>
+                                <p class="text-emerald-950 leading-relaxed">Враховувати, що інтерфейс е-ВОД у «Резерв+» технічно не передбачає поля мобілізаційного розпорядження (на відміну від паперового квитка – стор. 20, 26; ВОД на бланку – розд. 1, 11, 12; тимчасового посвідчення – розд. 12). Відомості вносяться до графи 14 додатку 5 до Порядку № 1487 з одночасним документальним уточненням актуальності розпорядження під час звіряння з ТЦК та СП.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Кейс 2 -->
+                    <div class="searchable-card rounded-xl border border-steel-200 overflow-hidden">
+                        <button onclick="toggleCase(2)" class="w-full p-4 bg-navy-50/60 hover:bg-navy-100/60 text-left flex items-center justify-between gap-4 transition">
+                            <div>
+                                <span class="inline-block px-2 py-0.5 rounded bg-navy-900 text-gold-400 text-[11px] font-bold mb-1">Кейс № 2 • Стик: Портал «Дія» – ІКС «Оберіг» (Порядок № 76)</span>
+                                <h3 class="text-sm sm:text-base font-extrabold text-navy-900">Автоматичне блокування електронного бронювання працівника через неактуалізований запис в ІКС «Оберіг»</h3>
+                            </div>
+                            <span id="case-icon-2" class="text-navy-900 font-extrabold text-lg shrink-0">+</span>
+                        </button>
+                        <div id="case-body-2" class="case-body hidden p-4 bg-white border-t border-steel-200 grid grid-cols-1 md:grid-cols-3 gap-3.5 text-xs sm:text-sm">
+                            <div class="p-3 rounded-lg bg-steel-100/70">
+                                <div class="font-extrabold text-navy-900 mb-1">1. Джерело та ситуація з практики</div>
+                                <p class="text-steel-700 leading-relaxed">Підприємство критичної інфраструктури подає заявку на е-бронювання працівника через державний портал «Дія», проте отримує автоматичну відмову через «відсутність особи в Реєстрі або невідповідність облікових даних» при наявності дійсного паперового ВОД.</p>
+                            </div>
+                            <div class="p-3 rounded-lg bg-rose-50 border border-rose-200">
+                                <div class="font-extrabold text-rose-900 mb-1">2. Типова помилка виконавця</div>
+                                <p class="text-rose-950 leading-relaxed">Багаторазове повторне надсилання ідентичної заявки на порталі «Дія» або звернення до техпідтримки порталу замість усунення першопричини в базовому реєстрі ІКС «Оберіг».</p>
+                            </div>
+                            <div class="p-3 rounded-lg bg-emerald-50 border border-emerald-200">
+                                <div class="font-extrabold text-emerald-900 mb-1">3. Верифіковане правове рішення кафедри</div>
+                                <p class="text-emerald-950 leading-relaxed">Портал «Дія» (ст. 14-3 Закону № 1951-VIII) є лише шлюзом, який зчитує запис ІКС «Оберіг». Алгоритм: перевірити відображення статусу працівника в е-кабінеті, звірити своєчасність подання відомостей про працевлаштування до ПФУ та ТЦК та СП (додаток 4 до Порядку № 1487) і провести верифікацію реєстрового запису оператором ТЦК та СП за ПКМУ № 523.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Кейс 3 -->
+                    <div class="searchable-card rounded-xl border border-steel-200 overflow-hidden">
+                        <button onclick="toggleCase(3)" class="w-full p-4 bg-navy-50/60 hover:bg-navy-100/60 text-left flex items-center justify-between gap-4 transition">
+                            <div>
+                                <span class="inline-block px-2 py-0.5 rounded bg-navy-900 text-gold-400 text-[11px] font-bold mb-1">Кейс № 3 • Очні семінари служб персоналу військових частин</span>
+                                <h3 class="text-sm sm:text-base font-extrabold text-navy-900">Документальний супровід переміщення та тривалого лікування військовослужбовця під час переходу на ІКС «Імпульс»</h3>
+                            </div>
+                            <span id="case-icon-3" class="text-navy-900 font-extrabold text-lg shrink-0">+</span>
+                        </button>
+                        <div id="case-body-3" class="case-body hidden p-4 bg-white border-t border-steel-200 grid grid-cols-1 md:grid-cols-3 gap-3.5 text-xs sm:text-sm">
+                            <div class="p-3 rounded-lg bg-steel-100/70">
+                                <div class="font-extrabold text-navy-900 mb-1">1. Джерело та ситуація з практики</div>
+                                <p class="text-steel-700 leading-relaxed">Під час очного семінару офіцерів служб персоналу бригад виявлено розсинхронізацію списочного обліку при евакуації пораненого військовослужбовця на тривале лікування та подальшому переведенні під час міграції даних із паперових книг до ІКС «Імпульс».</p>
+                            </div>
+                            <div class="p-3 rounded-lg bg-rose-50 border border-rose-200">
+                                <div class="font-extrabold text-rose-900 mb-1">2. Типова помилка виконавця</div>
+                                <p class="text-rose-950 leading-relaxed">Внесення змін у картку руху особового складу без синхронного проведення відповідного пункту наказу по стройовій частині в системі, що викривляє стройову записку та затримує реалізацію грошових і соціальних гарантій.</p>
+                            </div>
+                            <div class="p-3 rounded-lg bg-emerald-50 border border-emerald-200">
+                                <div class="font-extrabold text-emerald-900 mb-1">3. Верифіковане правове рішення кафедри</div>
+                                <p class="text-emerald-950 leading-relaxed">Дотримання принципу первинності юридично значущої кадрової події в ІКС «Імпульс»: кожна зміна статусу військовослужбовця (вибуття на лікування, повернення, переміщення, відпустка) обов'язково прив'язується до верифікованого проєкту наказу по стройовій частині та первинних медичних/службових документів у СЕДО.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Кейс 4 -->
+                    <div class="searchable-card rounded-xl border border-steel-200 overflow-hidden">
+                        <button onclick="toggleCase(4)" class="w-full p-4 bg-navy-50/60 hover:bg-navy-100/60 text-left flex items-center justify-between gap-4 transition">
+                            <div>
+                                <span class="inline-block px-2 py-0.5 rounded bg-navy-900 text-gold-400 text-[11px] font-bold mb-1">Кейс № 4 • Методологічна колізія правової кваліфікації</span>
+                                <h3 class="text-sm sm:text-base font-extrabold text-navy-900">Хибне ототожнення застосунків «Резерв+» та «Армія+» із самостійними державними реєстрами в офіційному листуванні</h3>
+                            </div>
+                            <span id="case-icon-4" class="text-navy-900 font-extrabold text-lg shrink-0">+</span>
+                        </button>
+                        <div id="case-body-4" class="case-body hidden p-4 bg-white border-t border-steel-200 grid grid-cols-1 md:grid-cols-3 gap-3.5 text-xs sm:text-sm">
+                            <div class="p-3 rounded-lg bg-steel-100/70">
+                                <div class="font-extrabold text-navy-900 mb-1">1. Джерело та ситуація з практики</div>
+                                <p class="text-steel-700 leading-relaxed">У запитах окремих установ та рапортах трапляються юридично некоректні формулювання з вимогою «внести або виправити відомості у державному реєстрі Резерв+ / реєстрі Армія+».</p>
+                            </div>
+                            <div class="p-3 rounded-lg bg-rose-50 border border-rose-200">
+                                <div class="font-extrabold text-rose-900 mb-1">2. Типова помилка виконавця</div>
+                                <p class="text-rose-950 leading-relaxed">Неправильне визначення розпорядника та органу ведення реєстру у службовому документі, що призводить до повернення запитів без розгляду по суті.</p>
+                            </div>
+                            <div class="p-3 rounded-lg bg-emerald-50 border border-emerald-200">
+                                <div class="font-extrabold text-emerald-900 mb-1">3. Верифіковане правове рішення кафедри</div>
+                                <p class="text-emerald-950 leading-relaxed">У службовій документації чітко розмежовувати: первинним реєстром військовозобов'язаних є ЄДРПВР – ІКС «Оберіг» (Закон № 1951-VIII, ПКМУ № 523), а «Резерв+» та «Армія+» – електронні кабінети Державного вебпорталу електронних публічних послуг у сфері нацбезпеки і оборони (ст. 14-1, 14-2 Закону № 1951-VIII, ПКМУ № 879).</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =================================================================== -->
+        <!-- МОДУЛЬ 6. БЛОК ЕКСПРЕС-САМОДІАГНОСТИКИ (ТРИРІВНЕВИЙ МІНІТРЕНАЖЕР)    -->
+        <!-- =================================================================== -->
+        <section id="module-6" class="module-section hidden animate-fade space-y-6">
+            <div class="bg-white rounded-2xl p-5 sm:p-6 shadow-sm border border-steel-200">
+                <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-4 border-b border-steel-200">
+                    <div>
+                        <span class="inline-block px-2.5 py-0.5 rounded-md bg-navy-100 text-navy-800 text-xs font-bold uppercase tracking-wider mb-1">Модуль 6 • Тест як засіб навчання (СДН Moodle)</span>
+                        <h2 class="text-xl sm:text-2xl font-extrabold text-navy-900">Трирівневий мінітренажер експрес-самодіагностики</h2>
+                        <p class="text-sm text-steel-600 mt-1">Демонстрація кафедральної методики формувального тестування: кожне питання супроводжується миттєвим правовим коментарем із посиланням на чинний НПА та розбором наслідків помилки.</p>
+                    </div>
+                    <div class="no-print flex items-center gap-3 shrink-0">
+                        <div class="px-3.5 py-2 rounded-xl bg-navy-900 text-white text-xs sm:text-sm font-bold">
+                            Результат: <span id="quizScore" class="text-gold-400">0 / 5</span>
+                        </div>
+                        <button onclick="resetQuiz()" class="px-3 py-2 rounded-xl bg-steel-100 hover:bg-navy-100 text-navy-900 text-xs font-bold transition">
+                            Пройти заново
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Контейнер тестових питань -->
+                <div id="quizContainer" class="space-y-5 mt-5">
+                    <!-- Генерується через JS -->
+                </div>
+
+                <!-- Підсумковий блок готовності -->
+                <div id="quizSummary" class="hidden mt-6 p-5 rounded-2xl bg-navy-900 text-white border-l-4 border-gold-400">
+                    <!-- Виводиться після відповіді на всі 5 питань -->
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ФУТЕР ДАШБОРДА: Академічні метадані та декларація ШІ -->
+    <footer class="bg-navy-950 text-slate-300 border-t-2 border-gold-500/60 mt-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-7 text-xs sm:text-sm">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 pb-6 border-b border-navy-800">
+                <div>
+                    <div class="text-gold-400 font-bold uppercase text-xs tracking-wider mb-1.5">Автор наукового розділу та концепції</div>
+                    <div class="text-white font-extrabold text-base">Роман ХАРДЕЛЬ</div>
+                    <p class="mt-1 text-slate-300 leading-relaxed">
+                        доктор філософії в галузі історії та археології, старший викладач кафедри управління персоналом інституту психологічної підтримки персоналу Національної академії сухопутних військ імені гетьмана Петра Сагайдачного (м. Львів, Україна).
+                    </p>
+                </div>
+                <div>
+                    <div class="text-gold-400 font-bold uppercase text-xs tracking-wider mb-1.5">Ідентифікатори та публікація</div>
+                    <ul class="space-y-1.5">
+                        <li><strong>ORCID:</strong> <a href="https://orcid.org/0000-0002-2243-9722" target="_blank" rel="noopener noreferrer" class="text-gold-400 hover:underline">https://orcid.org/0000-0002-2243-9722</a></li>
+                        <li><strong>E-mail:</strong> <a href="mailto:spantamano2@gmail.com" class="text-slate-200 hover:underline">spantamano2@gmail.com</a></li>
+                        <li><strong>Видання:</strong> Колективна монографія «Світові тенденції використання інтерактивних технологій в освіті» (ISAP, м. Люблін, Республіка Польща, 2026).</li>
+                    </ul>
+                </div>
+                <div>
+                    <div class="text-gold-400 font-bold uppercase text-xs tracking-wider mb-1.5">Декларація про використання ШІ</div>
+                    <p class="text-slate-300 leading-relaxed text-xs">
+                        Програмний прототип цього вебінтерфейсу створено за авторською шестимодульною архітектурою із застосуванням інструментів генеративного ШІ Google Gemini для ілюстрації навчально-методичного забезпечення кафедри управління персоналом ІППП НАСВ. Усі наукові ідеї, правові інтерпретації НПА та висновки є самостійним доробком автора.
+                    </p>
+                </div>
+            </div>
+            <div class="pt-4 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-400">
+                <span>© 2026 Роман Хардель • Кафедра управління персоналом ІППП НАСВ</span>
+                <span>Придатно для інтеграції в СДН Moodle (iframe) та відкритих вебхостингів</span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ЛОГІКА ІНТЕРАКТИВНОГО ДАШБОРДА -->
+    <script>
+        // 1. Дані вузлів двоконтурної архітектури (Модуль 2)
+        const architectureDetails = {
+            contour1: {
+                title: 'Контур 1: Дистанційно-асинхронне підвищення кваліфікації (СДН Moodle)',
+                content: 'Охоплює цивільних фахівців, відповідальних за ведення персонального ВО у держорганах і на підприємствах (за Порядком № 1487), та посадових осіб ТЦК та СП. Асинхронний доступ 24/7 нівелює вплив повітряних тривог, обстрілів і відключень електроенергії, а регулярні групові онлайн-консультації з НПП кафедри слугують точкою первинної детекції нових правозастосовних колізій з усіх регіонів України (правова основа – наказ МОУ від 15.02.2024 № 120).'
+            },
+            hub: {
+                title: 'Міжсекторальний аналітико-освітній хаб кафедри управління персоналом ІППП НАСВ',
+                content: 'Працює за андрагогічним принципом «Вчимося у навчаємих»: НПП надають слухачам системну методологічну й правову рамку, а слухачі забезпечують живий емпіричний зріз роботи реєстрів і норм права на місцях. Єдина цифрова інфраструктура хабу об’єднує обидва контури через шестимодульні тематичні онлайн-дашборди на відкритих вебхостингах та трирівневі банки навчальних тестів, актуалізовані за допомогою контрольованого викладачем ШІ.'
+            },
+            contour2: {
+                title: 'Контур 2: Очно-лабораторна підготовка на спеціалізованих АРМ кафедри',
+                content: 'Забезпечує формування твердих інструментальних навичок роботи у захищених облікових ІКС («Оберіг» та «Імпульс») з дотриманням вимог захисту інформації з обмеженим доступом. Саме тут на очних фахових семінарах з операторами ІКС «Оберіг», посадовими особами ТЦК та СП і офіцерами служб персоналу, організаційно-штатних та мобілізаційних органів військових частин проходять перехресну апробацію критичні колізії, виявлені під час онлайн-консультацій.'
+            },
+            cadets: {
+                title: 'Фундаментальна підготовка курсантів НАСВ: 4 випереджальні професійні компетентності',
+                content: 'Верифікований практичний досвід «в потоці» імплементується у проблемно-аналітичні лекції, тематичні онлайн-дашборди, лабораторні кейси на АРМ і 3-рівневі ШІ-тести курсантів, формуючи: 1) нормативно-аналітичну адаптивність до змін НПА; 2) цифрову реєстрово-інформаційну майстерність; 3) міжсекторальну координаційну спроможність (підприємство – ТЦК та СП – військова частина); 4) соціально-психологічну та етико-правову відповідальність за долю і соціальний захист кожного військовослужбовця.'
+            }
+        };
+
+        // 2. База нормативно-правових актів України (Модуль 3)
+        const npaDatabase = [
+            {
+                type: 'law',
+                title: 'Закон України від 16.03.2017 № 1951-VIII',
+                name: '«Про Єдиний державний реєстр призовників, військовозобов’язаних та резервістів» (у чинній редакції)',
+                subject: 'Правові засади функціонування ІКС «Оберіг» (ЄДРПВР), міжвідомчих шлюзів верифікації даних та електронних кабінетів.',
+                focus: 'Ст. 6–14 (склад даних ЄДРПВР), ст. 14-1 (е-кабінет «Резерв+»), ст. 14-2, ст. 14-3 (взаємодія з порталом «Дія»)',
+                url: 'https://zakon.rada.gov.ua/laws/show/1951-19#Text'
+            },
+            {
+                type: 'law',
+                title: 'Закон України від 17.06.2025 № 4497-IX',
+                name: '«Про внесення змін до деяких законів України щодо створення і функціонування Державного реєстру військовослужбовців та удосконалення порядку ведення військового обліку»',
+                subject: 'Нормативне конституювання Державного реєстру військовослужбовців ЗСУ та ДССТ (набрав чинності 09.07.2025; триває технічна розробка).',
+                focus: 'Доповнення Закону № 2232-XII статтею 25-1; унікальний електронний ідентифікатор військовослужбовця',
+                url: 'https://zakon.rada.gov.ua/laws/show/4497-20#Text'
+            },
+            {
+                type: 'law',
+                title: 'Закон України від 25.03.1992 № 2232-XII',
+                name: '«Про військовий обов’язок і військову службу» (у чинній редакції)',
+                subject: 'Фундаментальні засади виконання військового обов’язку, проходження військової служби та обліку особового складу.',
+                focus: 'Ст. 25-1 (Державний реєстр військовослужбовців), ст. 33–38 (загальні правила ВО)',
+                url: 'https://zakon.rada.gov.ua/laws/show/2232-12#Text'
+            },
+            {
+                type: 'law',
+                title: 'Закон України від 21.10.1993 № 3543-XII',
+                name: '«Про мобілізаційну підготовку та мобілізацію» (у чинній редакції)',
+                subject: 'Правові основи мобілізації, обов’язки підприємств і громадян, підстави для відстрочки та бронювання.',
+                focus: 'Ст. 21 (обов’язки підприємств), ст. 23 (відстрочка від призову), ст. 25 (бронювання військовозобов’язаних)',
+                url: 'https://zakon.rada.gov.ua/laws/show/3543-12#Text'
+            },
+            {
+                type: 'kmu',
+                title: 'Постанова КМУ від 30.12.2022 № 1487',
+                name: '«Про затвердження Порядку організації та ведення військового обліку призовників, військовозобов’язаних та резервістів»',
+                subject: 'Базовий процедурний стандарт ведення персонального ВО у держорганах, ОМС, на підприємствах та звіряння з ТЦК та СП.',
+                focus: 'Додаток 4 (повідомлення про зміну облікових даних), Додаток 5 (списки персонального ВО, зокрема графа 14)',
+                url: 'https://zakon.rada.gov.ua/laws/show/1487-2022-%D0%BF#Text'
+            },
+            {
+                type: 'kmu',
+                title: 'Постанова КМУ від 27.01.2023 № 76',
+                name: '«Деякі питання реалізації положень Закону України "Про мобілізаційну підготовку та мобілізацію" щодо бронювання військовозобов’язаних...»',
+                subject: 'Критерії критичності та процедура автоматизованого електронного бронювання працівників засобами порталу «Дія».',
+                focus: 'Механізм перевірки запису військовозобов’язаного в ІКС «Оберіг» для переведення на спеціальний ВО',
+                url: 'https://zakon.rada.gov.ua/laws/show/76-2023-%D0%BF#Text'
+            },
+            {
+                type: 'kmu',
+                title: 'Постанова КМУ від 10.05.2024 № 523',
+                name: '«Про затвердження Порядку ведення Єдиного державного реєстру призовників, військовозобов’язаних та резервістів»',
+                subject: 'Регламент роботи органів ведення та реєстраторів ІКС «Оберіг», порядок актуалізації та захисту реєстрової інформації.',
+                focus: 'Повноваження операторів ТЦК та СП, правила внесення змін і автоматизованої міжвідомчої взаємодії',
+                url: 'https://zakon.rada.gov.ua/laws/show/523-2024-%D0%BF#Text'
+            },
+            {
+                type: 'kmu',
+                title: 'Постанова КМУ від 16.05.2024 № 559',
+                name: '«Про затвердження Порядку оформлення (створення) та видачі військово-облікового документа... і форми такого документа»',
+                subject: 'Уніфікація форми ВОД на бланку та закріплення рівної юридичної сили паперового ВОД і е-ВОД з QR-кодом.',
+                focus: 'Юридична сила QR-коду е-ВОД у «Резерв+»; реквізити розділів 1, 11, 12 ВОД на бланку',
+                url: 'https://zakon.rada.gov.ua/laws/show/559-2024-%D0%BF#Text'
+            },
+            {
+                type: 'kmu',
+                title: 'Постанова КМУ від 30.07.2024 № 879',
+                name: '«Деякі питання Державного вебпорталу електронних публічних послуг у сфері національної безпеки і оборони» (ред. ПКМУ № 1010, № 345, № 973)',
+                subject: 'Правовий статус Державного вебпорталу, що консолідує клієнтські електронні кабінети «Резерв+» та «Армія+».',
+                focus: 'Розмежування вебпорталу публічних послуг (електронних кабінетів) і базових державних реєстрів',
+                url: 'https://zakon.rada.gov.ua/laws/show/879-2024-%D0%BF#Text'
+            },
+            {
+                type: 'kmu',
+                title: 'Постанова КМУ від 25.02.2026 № 280',
+                name: '«Про затвердження Порядку ведення Державного реєстру військовослужбовців»',
+                subject: 'Підзаконна регламентація структури даних та інформаційних взаємодій Державного реєстру військовослужбовців.',
+                focus: 'Життєвий цикл облікового запису військовослужбовця ЗСУ та ДССТ і взаємодія з іншими ІКС',
+                url: 'https://zakon.rada.gov.ua/laws/show/280-2026-%D0%BF#Text'
+            },
+            {
+                type: 'mou',
+                title: 'Наказ МОУ від 15.02.2024 № 120',
+                name: '«Про затвердження Положення про особливості організації освітнього процесу у вищих військових навчальних закладах МОУ...»',
+                subject: 'Нормативна основа поєднання очної, дистанційної (СДН Moodle) та змішаної форм навчання і КПК у ВВНЗ в умовах воєнного стану.',
+                focus: 'Правове підґрунтя розгортання двоконтурного інтерактивного освітнього середовища кафедри',
+                url: 'https://zakon.rada.gov.ua/laws/show/z0453-24#Text'
+            }
+        ];
+
+        // 3. Сценарії інтерактивного дерева рішень (Модуль 4)
+        const decisionsData = {
+            1: '<strong class="text-gold-400">Рішення для Умови А (відмова е-бронювання на порталі «Дія»):</strong> 1) Роз’яснити, що портал «Дія» не приймає самостійного рішення, а виконує автоматичний запит до ІКС «Оберіг» (ст. 14-3 Закону № 1951-VIII, Порядок № 76). 2) Перевірити через е-ВОД працівника наявність запису в ЄДРПВР, актуальність відомостей про трудові відносини та відсутність статусу порушення правил ВО. 3) За необхідності подати повідомлення за додатком 4 до Порядку № 1487 та ініціювати верифікацію запису оператором ТЦК та СП за ПКМУ № 523.',
+            2: '<strong class="text-gold-400">Рішення для Умови Б (розбіжність щодо мобілізаційного розпорядження):</strong> 1) Не вважати відсутність запису в «Резерв+» скасуванням розпорядження, оскільки інтерфейс е-ВОД технічно не містить поля про мобілізаційне розпорядження. 2) Зафіксувати відомості з паперового ВОД (стор. 20, 26 військового квитка або розд. 1, 11, 12 ВОД на бланку) у графі 14 додатку 5 до Порядку № 1487. 3) Під час чергового або позачергового звіряння з ТЦК та СП офіційно уточнити чинність зарахування працівника до військового оперативного резерву.',
+            3: '<strong class="text-gold-400">Рішення для Умови В (рух військовослужбовця в ІКС «Імпульс»):</strong> 1) У захищеному контурі ІКС «Імпульс» будь-яка зміна статусу військовослужбовця у списочному складі має спиратися на проведений наказ по стройовій частині. 2) Звірити первинні документи (рапорт в «Армія+» / СЕДО, медичну довідку про евакуацію на лікування, припис) та провести коригувальний пункт наказу по стройовій частині для відновлення достовірності стройової записки й збереження соціальних гарантій.'
+        };
+
+        // 4. Банк трирівневих питань експрес-самодіагностики (Модуль 6)
+        const quizQuestions = [
+            {
+                id: 1,
+                level: 'Рівень 1 • Базовий нормативно-орієнтаційний',
+                levelBadge: 'bg-sky-100 text-sky-900 border-sky-300',
+                question: 'Яким є точний правовий і технологічний статус мобільних застосунків «Резерв+» та «Армія+» у цифровій екосистемі Сил оборони України станом на грудень 2026 року?',
+                options: [
+                    'Це два автономні державні електронні реєстри, які замінили собою ЄДРПВР (ІКС «Оберіг»)',
+                    'Це користувацькі цифрові додатки (електронні кабінети) у складі Державного вебпорталу електронних публічних послуг у сфері національної безпеки і оборони',
+                    'Це спеціалізовані підсистеми ІАС «Ресурс» для моделювання організаційно-штатних структур військових частин'
+                ],
+                correct: 1,
+                explanation: 'Правове обґрунтування: згідно зі ст. 14-1, 14-2 Закону України № 1951-VIII та Постановою КМУ від 30.07.2024 № 879 (у ред. ПКМУ № 1010, № 345 та № 973) «Резерв+» і «Армія+» не є окремими реєстрами – це клієнтські електронні кабінети єдиного Державного вебпорталу. Помилкове ототожнення їх із реєстрами призводить до юридично некоректних запитів і хибних пріоритетів навчання.'
+            },
+            {
+                id: 2,
+                level: 'Рівень 1 • Базовий нормативно-орієнтаційний',
+                levelBadge: 'bg-sky-100 text-sky-900 border-sky-300',
+                question: 'Який дидактичний підхід застосовується на кафедрі управління персоналом ІППП НАСВ щодо Державного реєстру військовослужбовців (Закон України № 4497-IX, Постанова КМУ № 280)?',
+                options: [
+                    'Прямий щоденний лабораторний практикум усіх категорій слухачів на діючих промислових АРМ реєстру',
+                    'Питання реєстру виключено з навчальних програм до 2028 року',
+                    'Нормативно-прогностичне вивчення правової архітектури, складу реєстрових даних та перспективної взаємодії з ІКС «Оберіг» і ІКС «Імпульс», оскільки реєстр перебуває на стадії технічної розробки'
+                ],
+                correct: 2,
+                explanation: 'Правове обґрунтування: Закон України від 17.06.2025 № 4497-IX (ст. 25-1 Закону № 2232-XII) та Постанова КМУ від 25.02.2026 № 280 нормативно конституювали Державний реєстр військовослужбовців ЗСУ та ДССТ, проте станом на кінець 2026 року триває його програмно-технічна розробка. Прямий практикум на АРМ проводиться лише на реально діючих ІКС «Оберіг» та ІКС «Імпульс».'
+            },
+            {
+                id: 3,
+                level: 'Рівень 2 • Процедурно-алгоритмічний',
+                levelBadge: 'bg-amber-100 text-amber-900 border-amber-300',
+                question: 'Якою є правильна послідовність чотирифазного потокового конвеєра трансферу практичного досвіду від слухачів КПК до підготовки курсантів на кафедрі?',
+                options: [
+                    'Групові онлайн-консультації асинхронних КПК (Moodle) – крос-експертна апробація на очних семінарах з фахівцями військ і ТЦК та СП – науково-правова верифікація НПП за НПА – синхронне оновлення лекцій, дашбордів, кейсів АРМ і ШІ-тестів',
+                    'Збір порад із соціальних мереж – пряма роздача курсантам без перевірки – обговорення наприкінці навчального року',
+                    'Щорічний перегляд освітньої програми – друк паперового посібника – читання монологічних лекцій на КПК'
+                ],
+                correct: 0,
+                explanation: 'Методологічне обґрунтування: поєднання швидкості («в потоці», бо місяць без оновлення робить контент застарілим) та академічної достовірності досягається лише через 4 фази: первинна детекція на онлайн-консультаціях – перехресний аудит на очних семінарах – юридична фільтрація НПП за ієрархією НПА – імплементація в усі елементи навчання курсантів.'
+            },
+            {
+                id: 4,
+                level: 'Рівень 2 • Процедурно-алгоритмічний',
+                levelBadge: 'bg-amber-100 text-amber-900 border-amber-300',
+                question: 'Який протокол використовується викладачами кафедри під час актуалізації трирівневих банків тестових завдань у СДН Moodle із залученням генеративного ШІ?',
+                options: [
+                    'Повністю автономна генерація питань мовною моделлю з її внутрішньої пам’яті без участі викладача',
+                    'Контекстно-обмежений конвеєр («експерт у контурі»): завантаження верифікованого тексту чинної редакції НПА і кейсів із семінарів – генерація проєктів питань і правових коментарів – фахова юридична вичитка НПП – імпорт у форматах GIFT/Aiken',
+                    'Використання виключно репродуктивних питань на вгадування дат і номерів наказів без зворотного зв’язку'
+                ],
+                correct: 1,
+                explanation: 'Дидактичне обґрунтування: внутрішні тренувальні вибірки моделей ШІ неминуче відстають від щомісячних змін законодавства воєнного часу. Тому НПП завантажує перевірений текст нової редакції НПА, контролює генерацію трьох рівнів складності з розгорнутими поясненнями і особисто валідує кожне питання, скорочуючи оновлення бази з тижнів до 1–2 днів.'
+            },
+            {
+                id: 5,
+                level: 'Рівень 3 • Ситуаційно-колізійний',
+                levelBadge: 'bg-rose-100 text-rose-900 border-rose-300',
+                question: 'Під час прийняття працівника відповідальний за ВО виявив на стор. 20 паперового військового квитка відмітку про мобілізаційне розпорядження минулих років, але в е-ВОД застосунку «Резерв+» цих даних немає. Як правомірно діяти при заповненні списків персонального ВО (додаток 5 до Порядку № 1487)?',
+                options: [
+                    'Залишити графу 14 списків порожньою, вважаючи, що е-ВОД у «Резерв+» автоматично анулював паперову відмітку',
+                    'Відмовити працівнику в оформленні та вилучити паперовий військовий квиток власним актом підприємства',
+                    'Відобразити наявні документальні відомості паперового ВОД у графі 14 додатку 5 (ураховуючи, що інтерфейс е-ВОД у «Резерв+» поля про мобілізаційне розпорядження технічно не передбачає) та уточнити актуальність даних під час звіряння з ТЦК та СП'
+                ],
+                correct: 2,
+                explanation: 'Правове розв’язання колізії (Порядок № 1487, ПКМУ № 559): попри рівну юридичну силу паперового ВОД та е-ВОД з QR-кодом, візуальна форма в «Резерв+» не містить поля про мобілізаційне розпорядження (яке фіксується на стор. 20, 26 військового квитка або в розд. 1, 11, 12 ВОД на бланку). Ігнорування паперової відмітки призводить до викривлення графи 14 додатку 5 та порушення правил ВО під час перевірки.'
+            }
+        ];
+
+        // Стан додатку
+        let currentModule = 1;
+        let isOverviewMode = false;
+        let userAnswers = {};
+        let allCasesExpanded = false;
+
+        // Перемикання вкладок модулів
+        function switchModule(modNum) {
+            currentModule = modNum;
+            isOverviewMode = false;
+            document.getElementById('overviewBtn').textContent = '📑 Показати всі модулі разом';
+
+            document.querySelectorAll('.module-section').forEach((sec, idx) => {
+                sec.classList.toggle('hidden', idx + 1 !== modNum);
+            });
+
+            document.querySelectorAll('.mod-tab').forEach((btn, idx) => {
+                if (idx + 1 === modNum) {
+                    btn.className = 'mod-tab shrink-0 px-3 py-2 rounded-lg text-xs sm:text-sm font-bold transition bg-navy-900 text-white shadow-sm';
+                } else {
+                    btn.className = 'mod-tab shrink-0 px-3 py-2 rounded-lg text-xs sm:text-sm font-semibold transition bg-steel-100 text-navy-900 hover:bg-navy-100';
+                }
+            });
+        }
+
+        // Оглядовий режим (усі 6 модулів на одній сторінці)
+        function toggleOverviewMode() {
+            isOverviewMode = !isOverviewMode;
+            const btn = document.getElementById('overviewBtn');
+            if (isOverviewMode) {
+                document.querySelectorAll('.module-section').forEach(sec => sec.classList.remove('hidden'));
+                btn.textContent = '🗂 Повернутися до режиму вкладок';
+            } else {
+                switchModule(currentModule);
+            }
+        }
+
+        // Перемикач когнітивної траєкторії: Курсант НАСВ vs Практик / Слухач КПК
+        function setTrajectory(mode) {
+            const cadetBtn = document.getElementById('modeCadetBtn');
+            const practBtn = document.getElementById('modePractitionerBtn');
+            const textEl = document.getElementById('trajectoryText');
+
+            if (mode === 'cadet') {
+                cadetBtn.className = 'px-3 py-2 rounded-lg text-xs font-bold transition-all bg-gold-500 text-navy-950 shadow';
+                practBtn.className = 'px-3 py-2 rounded-lg text-xs font-semibold transition-all bg-navy-800 text-slate-200 hover:bg-navy-700';
+                textEl.innerHTML = '<strong class="text-gold-400">Траєкторія Курсанта НАСВ:</strong> рекомендовано послідовне опрацювання всіх 6 модулів – від паспорта змін НПА та концептуальної карти теми до розбору колізій з КПК і трирівневої самодіагностики.';
+                switchModule(2);
+            } else {
+                practBtn.className = 'px-3 py-2 rounded-lg text-xs font-bold transition-all bg-gold-500 text-navy-950 shadow';
+                cadetBtn.className = 'px-3 py-2 rounded-lg text-xs font-semibold transition-all bg-navy-800 text-slate-200 hover:bg-navy-700';
+                textEl.innerHTML = '<strong class="text-gold-400">Оперативний режим Практика / Слухача КПК:</strong> миттєвий доступ на робочому місці до трекера алгоритмів дій (Модуль 4), радара останніх змін НПА (Модуль 1) та банку практичних колізій (Модуль 5).';
+                switchModule(4);
+            }
+        }
+
+        // Фільтр карток радара змін НПА (Модуль 1)
+        function filterRadar(category) {
+            document.querySelectorAll('.radar-filter-btn').forEach(btn => {
+                const active = btn.dataset.filter === category;
+                btn.className = active
+                    ? 'radar-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-navy-900 text-white'
+                    : 'radar-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-steel-100 text-navy-900 hover:bg-navy-100';
+            });
+
+            document.querySelectorAll('.radar-card').forEach(card => {
+                card.classList.toggle('hidden', category !== 'all' && card.dataset.category !== category);
+            });
+        }
+
+        // Вибір вузла двоконтурної схеми (Модуль 2)
+        function selectArchitectureNode(key) {
+            const detail = architectureDetails[key];
+            document.getElementById('archDetailBox').innerHTML = `
+                <div class="font-extrabold text-navy-900 text-sm sm:text-base mb-1">${detail.title}</div>
+                <p class="text-steel-700">${detail.content}</p>
+            `;
+            document.querySelectorAll('.arch-node').forEach(node => {
+                node.classList.remove('border-gold-500');
+                node.classList.add('border-navy-700');
+            });
+            const activeNode = document.getElementById('node-' + key);
+            activeNode.classList.remove('border-navy-700');
+            activeNode.classList.add('border-gold-500');
+        }
+
+        // Рендер та фільтрація таблиці НПА (Модуль 3)
+        function renderNpaTable(filter = 'all') {
+            const tbody = document.getElementById('npaTableBody');
+            const filtered = filter === 'all' ? npaDatabase : npaDatabase.filter(item => item.type === filter);
+            tbody.innerHTML = filtered.map(item => `
+                <tr class="searchable-card hover:bg-navy-50/60 transition">
+                    <td class="p-3 align-top">
+                        <div class="font-extrabold text-navy-900">${item.title}</div>
+                        <div class="text-xs text-steel-600 mt-0.5">${item.name}</div>
+                    </td>
+                    <td class="p-3 align-top text-steel-700">${item.subject}</td>
+                    <td class="p-3 align-top font-medium text-navy-900">${item.focus}</td>
+                    <td class="p-3 align-top text-center">
+                        <a href="${item.url}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-navy-900 hover:bg-navy-700 text-gold-400 text-xs font-bold transition">
+                            База ВРУ ↗
+                        </a>
+                    </td>
+                </tr>
+            `).join('');
+        }
+
+        function filterNpa(type) {
+            document.querySelectorAll('.npa-btn').forEach(btn => {
+                const active = btn.dataset.npa === type;
+                btn.className = active
+                    ? 'npa-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-navy-900 text-white'
+                    : 'npa-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-steel-100 text-navy-900 hover:bg-navy-100';
+            });
+            renderNpaTable(type);
+        }
+
+        // Чеклісти та дерево рішень (Модуль 4)
+        function updateChecklist(id) {
+            const boxes = document.querySelectorAll(`#checklist${id} input[type="checkbox"]`);
+            const total = boxes.length;
+            const checked = Array.from(boxes).filter(b => b.checked).length;
+            const pct = Math.round((checked / total) * 100);
+            const unit = id === 'A' ? 'фаз' : 'кроків';
+            document.getElementById(`progressText${id}`).textContent = `${checked} / ${total} ${unit} (${pct}%)`;
+            document.getElementById(`progressBar${id}`).style.width = `${pct}%`;
+        }
+
+        function resetChecklist(id) {
+            document.querySelectorAll(`#checklist${id} input[type="checkbox"]`).forEach(b => b.checked = false);
+            updateChecklist(id);
+        }
+
+        function showDecision(num) {
+            document.getElementById('decisionOutput').innerHTML = decisionsData[num];
+            document.querySelectorAll('.dec-btn').forEach((btn, idx) => {
+                if (idx + 1 === num) {
+                    btn.className = 'dec-btn p-3 rounded-lg text-xs font-bold text-left bg-gold-500 text-navy-950 transition';
+                } else {
+                    btn.className = 'dec-btn p-3 rounded-lg text-xs font-semibold text-left bg-navy-800 text-slate-200 hover:bg-navy-700 transition';
+                }
+            });
+        }
+
+        // Акордеон практичних кейсів (Модуль 5)
+        function toggleCase(num) {
+            const body = document.getElementById(`case-body-${num}`);
+            const icon = document.getElementById(`case-icon-${num}`);
+            const isHidden = body.classList.contains('hidden');
+            body.classList.toggle('hidden', !isHidden);
+            icon.textContent = isHidden ? '−' : '+';
+        }
+
+        function expandAllCases() {
+            allCasesExpanded = !allCasesExpanded;
+            [1, 2, 3, 4].forEach(num => {
+                document.getElementById(`case-body-${num}`).classList.toggle('hidden', !allCasesExpanded);
+                document.getElementById(`case-icon-${num}`).textContent = allCasesExpanded ? '−' : '+';
+            });
+        }
+
+        // Трирівневий мінітренажер самодіагностики (Модуль 6)
+        function renderQuiz() {
+            const container = document.getElementById('quizContainer');
+            container.innerHTML = quizQuestions.map((q, qIdx) => `
+                <div class="searchable-card p-4 sm:p-5 rounded-xl border border-steel-200 bg-navy-50/30">
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                        <span class="px-2.5 py-0.5 rounded border text-xs font-bold ${q.levelBadge}">${q.level}</span>
+                        <span class="text-xs font-bold text-steel-600">Питання ${qIdx + 1} з ${quizQuestions.length}</span>
+                    </div>
+                    <h3 class="text-sm sm:text-base font-extrabold text-navy-900 mb-3">${q.question}</h3>
+                    <div class="space-y-2" id="q-options-${q.id}">
+                        ${q.options.map((opt, optIdx) => `
+                            <button onclick="answerQuiz(${q.id}, ${optIdx})" id="q-${q.id}-opt-${optIdx}" class="w-full text-left p-3 rounded-lg border border-steel-200 bg-white hover:border-navy-800 text-xs sm:text-sm font-medium text-navy-900 transition">
+                                ${opt}
+                            </button>
+                        `).join('')}
+                    </div>
+                    <div id="q-feedback-${q.id}" class="hidden mt-3 p-3.5 rounded-xl text-xs sm:text-sm leading-relaxed"></div>
+                </div>
+            `).join('');
+        }
+
+        function answerQuiz(qId, selectedIdx) {
+            if (userAnswers[qId] !== undefined) return;
+            const q = quizQuestions.find(item => item.id === qId);
+            userAnswers[qId] = selectedIdx;
+
+            q.options.forEach((_, idx) => {
+                const btn = document.getElementById(`q-${qId}-opt-${idx}`);
+                btn.disabled = true;
+                if (idx === q.correct) {
+                    btn.className = 'w-full text-left p-3 rounded-lg border-2 border-emerald-600 bg-emerald-50 text-xs sm:text-sm font-bold text-emerald-950';
+                } else if (idx === selectedIdx && selectedIdx !== q.correct) {
+                    btn.className = 'w-full text-left p-3 rounded-lg border-2 border-rose-500 bg-rose-50 text-xs sm:text-sm font-semibold text-rose-950';
+                } else {
+                    btn.className = 'w-full text-left p-3 rounded-lg border border-steel-200 bg-white/60 text-xs sm:text-sm text-steel-600 opacity-75';
+                }
+            });
+
+            const fb = document.getElementById(`q-feedback-${qId}`);
+            const isRight = selectedIdx === q.correct;
+            fb.className = isRight
+                ? 'mt-3 p-3.5 rounded-xl text-xs sm:text-sm leading-relaxed bg-emerald-50 border-l-4 border-emerald-600 text-emerald-950'
+                : 'mt-3 p-3.5 rounded-xl text-xs sm:text-sm leading-relaxed bg-amber-50 border-l-4 border-rose-500 text-navy-950';
+            fb.innerHTML = `<strong>${isRight ? '✓ Правильна відповідь.' : '✕ Помилковий варіант (типова помилка практики).'}</strong> ${q.explanation}`;
+
+            updateQuizScore();
+        }
+
+        function updateQuizScore() {
+            let score = 0;
+            quizQuestions.forEach(q => {
+                if (userAnswers[q.id] === q.correct) score++;
+            });
+            document.getElementById('quizScore').textContent = `${score} / ${quizQuestions.length}`;
+
+            if (Object.keys(userAnswers).length === quizQuestions.length) {
+                const summary = document.getElementById('quizSummary');
+                summary.classList.remove('hidden');
+                let levelMsg = score === 5
+                    ? 'Високий випереджальний рівень готовності: ви безпомилково орієнтуєтеся у стратифікації ІКС, чинних НПА та розв’язанні міжсекторальних колізій.'
+                    : score >= 3
+                        ? 'Достатній базовий рівень: рекомендовано повторно переглянути картки колізій у Модулі 5 та радар змін НПА у Модулі 1 перед підсумковим контролем у СДН Moodle.'
+                        : 'Потребує опрацювання теми: радимо пройти послідовну траєкторію Курсанта НАСВ від Модуля 1 до Модуля 5 та повторити спробу.';
+                summary.innerHTML = `
+                    <div class="text-xs font-bold uppercase text-gold-400 mb-1">Діагностичний висновок мінітренажера</div>
+                    <div class="text-base sm:text-lg font-extrabold mb-1">Ваш підсумковий результат: ${score} з ${quizQuestions.length} балів</div>
+                    <p class="text-xs sm:text-sm text-slate-200">${levelMsg}</p>
+                `;
+            }
+        }
+
+        function resetQuiz() {
+            userAnswers = {};
+            document.getElementById('quizScore').textContent = `0 / ${quizQuestions.length}`;
+            document.getElementById('quizSummary').classList.add('hidden');
+            renderQuiz();
+        }
+
+        // Глобальний миттєвий пошук по всіх 6 модулях дашборда
+        function handleGlobalSearch(query) {
+            const clean = query.trim().toLowerCase();
+            const clearBtn = document.getElementById('clearSearchBtn');
+            const statusBox = document.getElementById('searchStatus');
+
+            clearBtn.classList.toggle('hidden', clean.length === 0);
+
+            if (clean.length === 0) {
+                statusBox.classList.add('hidden');
+                document.querySelectorAll('.searchable-card').forEach(el => el.classList.remove('hidden'));
+                if (!isOverviewMode) switchModule(currentModule);
+                return;
+            }
+
+            // При пошуку відкриваємо всі модулі, де є збіги, і розгортаємо кейси
+            document.querySelectorAll('.case-body').forEach(b => b.classList.remove('hidden'));
+            let matches = 0;
+
+            document.querySelectorAll('.module-section').forEach(sec => {
+                let sectionHasMatch = false;
+                sec.querySelectorAll('.searchable-card').forEach(card => {
+                    const hit = card.textContent.toLowerCase().includes(clean);
+                    card.classList.toggle('hidden', !hit);
+                    if (hit) {
+                        matches++;
+                        sectionHasMatch = true;
+                    }
+                });
+                sec.classList.toggle('hidden', !sectionHasMatch);
+            });
+
+            statusBox.classList.remove('hidden');
+            statusBox.textContent = matches > 0
+                ? `Знайдено збігів за запитом «${query.trim()}»: ${matches} елементів у модулях дашборда.`
+                : `За запитом «${query.trim()}» збігів не знайдено. Спробуйте ввести номер НПА (1487, 76, 4497), назву системи (Оберіг, Імпульс) або термін (графа 14, ВЛК).`;
+        }
+
+        function clearGlobalSearch() {
+            document.getElementById('globalSearch').value = '';
+            handleGlobalSearch('');
+        }
+
+        // Ініціалізація дашборда після завантаження сторінки
+        window.addEventListener('DOMContentLoaded', () => {
+            selectArchitectureNode('contour1');
+            renderNpaTable('all');
+            showDecision(1);
+            renderQuiz();
+        });
+    </script>
+</body>
+</html>
